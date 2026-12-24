@@ -1,10 +1,14 @@
-const CACHE_NAME = 'devagya-tools-v9';
+const CACHE_NAME = 'devagya-tools-v10';
 const CORE_ASSETS = [
   './',
   './tools/',
   './site.css',
   './architectural.css',
+  './custom.css',
+  './styles.css',
   './assets/logo-mark-128.png',
+  './main.js',
+  './script.js',
   './components/navigation.js',
   './components/vastu-devtas.js',
   './components/language-data.json',
@@ -30,15 +34,42 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).then((response) => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-      }
-      return response;
-    }).catch(async () => (await caches.match(event.request)) || caches.match('./tools/')));
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        const networkUpdate = fetch(event.request)
+          .then((response) => {
+            if (response.ok) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            }
+            return response;
+          })
+          .catch(() => cached || caches.match('./').then((root) => root || new Response('Offline', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          })));
+
+        return cached || networkUpdate;
+      }).catch(() => caches.match('./tools/'))
+    );
     return;
   }
-  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      const networkUpdate = fetch(event.request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => cached || Response.error());
+
+      return cached || networkUpdate;
+    })
+  );
 });
