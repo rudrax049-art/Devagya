@@ -45,7 +45,7 @@ const completedToolEvents = new Set();
 function trackToolCompletion(tool) {
   if (completedToolEvents.has(tool)) return;
   completedToolEvents.add(tool);
-  window.dispatchEvent(new CustomEvent('devagya:tool-complete', { detail: { tool } }));
+  document.dispatchEvent(new CustomEvent('devagya:tool-complete', { detail: { tool } }));
 }
 
 const spatialDialGrid = document.getElementById('spatialDialGrid');
@@ -406,7 +406,42 @@ if (scopeButton) {
   const scopeStatus = document.getElementById('scopeStatus');
   const scopeWhatsApp = document.getElementById('scopeWhatsApp');
   const scopeBookLink = document.getElementById('scopeBookLink');
+  const currencyInputs = Array.from(document.querySelectorAll('input[name="estimateCurrency"]'));
+  const currencyNote = document.getElementById('scopeCurrencyNote');
   const formatArea = (area) => `${Number(area).toLocaleString('en-IN')} sq ft`;
+  const selectedCurrency = () => {
+    const selected = currencyInputs.find((input) => input.checked);
+    return selected ? selected.value : 'INR';
+  };
+  const currencyLabel = () => selectedCurrency() === 'USD' ? 'USD ($)' : 'INR (₹)';
+  let latestScope = null;
+  let latestBookUrl = null;
+  const updateCurrencyDetails = () => {
+    const label = currencyLabel();
+    if (currencyNote) currencyNote.textContent = `Fee guidance requested in ${label}; the studio confirms the amount after reviewing your brief, area and consultation location.`;
+    if (!latestScope) return;
+    scopeCopy.textContent = `${latestScope.format} for approximately ${formatArea(latestScope.area)}; deliverables below are based on the information selected. Fee guidance is requested in ${label}; the studio confirms the final scope and fee after reviewing the project brief and visit requirements.`;
+    scopeWhatsApp.dataset.waMessage = `${latestScope.message} Preferred fee currency: ${selectedCurrency()}.`;
+    if (latestBookUrl) {
+      latestBookUrl.searchParams.set('currency', selectedCurrency());
+      scopeBookLink.href = latestBookUrl.toString();
+    }
+  };
+  if (currencyInputs.length) {
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const indiaLocale = (navigator.language || '').toLowerCase().endsWith('-in');
+    const defaultCurrency = indiaLocale || timezone === 'Asia/Kolkata' || timezone === 'Asia/Calcutta' ? 'INR' : 'USD';
+    currencyInputs.forEach((input) => {
+      input.checked = input.value === defaultCurrency;
+      input.addEventListener('change', () => {
+        updateCurrencyDetails();
+        document.dispatchEvent(new CustomEvent('devagya:tool-interaction', {
+          detail: { event: 'estimator_currency_selected', currency: selectedCurrency() }
+        }));
+      });
+    });
+  }
+  updateCurrencyDetails();
   propertySelect.addEventListener('change', () => propertySelect.setCustomValidity(''));
   tierSelect.addEventListener('change', () => tierSelect.setCustomValidity(''));
   const updateArea = () => {
@@ -482,7 +517,9 @@ if (scopeButton) {
       'A concise set of project priorities to discuss with your architect, interior designer or appointed technical team.'
     ];
     scopeTitle.textContent = `${scale.split(' · ')[0]} · ${propertyName}`;
-    scopeCopy.textContent = `${format} for approximately ${formatArea(area)}; deliverables below are based on the information selected. The studio confirms the final scope and fee after reviewing the project brief and visit requirements.`;
+    const message = `Hi Devagya Vastu, I would like to discuss a consultation for my ${propertyName.toLowerCase()} (${formatArea(area)}). Preferred format: ${format}. Please share fee guidance in ${selectedCurrency()} after reviewing my brief.`;
+    latestScope = { format, area, message };
+    updateCurrencyDetails();
     scopeList.replaceChildren(...deliverables.map((item) => {
       const listItem = document.createElement('li');
       listItem.textContent = item;
@@ -491,14 +528,14 @@ if (scopeButton) {
     scopeAnalysis.hidden = false;
     scopeTitle.focus();
     scopeStatus.textContent = 'Scope summary ready. Open WhatsApp to discuss this review with Devagya Vastu.';
-    const summary = `Hi Devagya Vastu, I would like to discuss a consultation for my ${propertyName.toLowerCase()} (${formatArea(area)}). Preferred format: ${format}. Please share the fee and next steps after reviewing my brief.`;
-    scopeWhatsApp.dataset.waMessage = summary;
     document.querySelector('#scope-estimator').dataset.activeToolState = `${propertyName} · ${format} · ${formatArea(area)}`;
     const bookUrl = new URL('../book/', window.location.href);
     bookUrl.searchParams.set('property_type', propertySelect.value);
     bookUrl.searchParams.set('area_sq_ft', String(area));
-    bookUrl.searchParams.set('consultation_format', formatLabels[tierSelect.value].replace(/[ ·]+/g, '-').toLowerCase());
+    bookUrl.searchParams.set('consultation_format', tierSelect.value);
+    bookUrl.searchParams.set('currency', selectedCurrency());
     bookUrl.hash = 'consultation-request';
+    latestBookUrl = bookUrl;
     scopeBookLink.href = bookUrl.toString();
     document.dispatchEvent(new CustomEvent('devagya:tool-interaction', {
       detail: { event: 'estimate_calculated', property_type: propertySelect.value, consultation_format: tierSelect.value, area_sq_ft: area }

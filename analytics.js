@@ -99,19 +99,4 @@
     });
   }, true);
 
-  document.addEventListener('devagya:tool-interaction', (event) => {
-    const detail = event.detail || {};
-    if (detail.event) {
-      const eventName = detail.event;
-      const parameters = Object.assign({}, detail);
-      delete parameters.event;
-      window.gtag('event', eventName, parameters);
-    }
-  });
-
-  document.addEventListener('devagya:form-success', (event) => {
-    window.gtag('event', 'consultation_form_submit', {
-      form_id: event.detail && event.detail.form ? event.detail.form : 'consultation'
-    });
-  });
 })();

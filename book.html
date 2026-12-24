@@ -9,14 +9,14 @@ redirect_from:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book an Online Vastu Consultation in India | Devagya Vastu</title>
-  <meta name="description" content="Request an online Vastu consultation for your home or workplace, with studio support in Hisar, Haryana, Delhi-NCR, pan-India and for NRI clients worldwide.">
+  <meta name="description" content="Request a Vastu and spatial-planning consultation for your home or workplace, with in-person service from Hisar, Haryana and online reviews worldwide.">
   <link rel="canonical" href="https://devagyavastu.com/book/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="geo.region" content="IN-HR"><meta name="geo.placename" content="Hisar, Haryana"><meta name="geo.position" content="29.1492;75.7217"><meta name="ICBM" content="29.1492, 75.7217">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://www.google-analytics.com">
   <meta property="og:title" content="Book an Online Vastu Consultation in India | Devagya Vastu">
-  <meta property="og:description" content="Request an online Vastu consultation for your home or workplace, with studio support in Hisar, Haryana, Delhi-NCR, pan-India and for NRI clients worldwide.">
+  <meta property="og:description" content="Request a Vastu and spatial-planning consultation for your home or workplace, with in-person service from Hisar, Haryana and online reviews worldwide.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Devagya Vastu">
   <meta property="og:url" content="https://devagyavastu.com/book/">
@@ -24,9 +24,10 @@ redirect_from:
   <meta property="og:image:alt" content="Devagya Vastu and Signature Spaces brand mark">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Book an Online Vastu Consultation in India | Devagya Vastu">
-  <meta name="twitter:description" content="Request an online Vastu consultation for your home or workplace, with studio support in Hisar, Haryana, Delhi-NCR, pan-India and for NRI clients worldwide.">
+  <meta name="twitter:description" content="Request a Vastu and spatial-planning consultation for your home or workplace, with in-person service from Hisar, Haryana and online reviews worldwide.">
   <meta name="twitter:image" content="https://devagyavastu.com/logo-full.jpg">
   <meta name="theme-color" content="#FAF8F5">
+  <meta name="web3forms-access-key" content="">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../architectural.css">
@@ -34,36 +35,34 @@ redirect_from:
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://devagyavastu.com/"},{"@type":"ListItem","position":2,"name":"Book a consultation","item":"https://devagyavastu.com/book/"}]}
   </script>
   <script src="../components/navigation.js" defer></script>
-  <script src="../components/consultation-intake.js" defer></script>
 </head>
 <body>
   <div data-site-header></div>
   <noscript><nav class="noscript-nav" aria-label="Main pages"><a href="../index.html">Home</a><a href="../services/">Services</a><a href="../methodology/">Methodology</a><a href="../projects/">Projects</a><a href="../tools/">Planning tools</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a></nav></noscript>
   <main id="main-content">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Consultation request</p><h1 class="display">Begin your Vastu and spatial-design consultation.</h1><p class="page-answer">Share a few essentials about your home, workplace or development. Your details stay in the browser until you choose to open WhatsApp, where you can attach plans and photos directly for our Hisar-based studio.</p></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Consultation request</p><h1 class="display">Begin your Vastu and spatial-design consultation.</h1><p class="page-answer">Share four essentials about your home, workplace or development. If online lead capture is configured, the brief is sent on submit; you can then open WhatsApp and attach plans or photos directly for our Hisar-based studio.</p></div></section>
     <section class="section" id="consultation-request" style="padding-top:16px"><div class="container intake-grid">
-      <form class="planning-tool intake-form consultation-intake" id="bookConsultationForm" data-consultation-intake data-wa-context="book-intake">
-        <fieldset class="intake-step" data-intake-step="details">
-          <legend>Step 1 · Tell us a little about your project</legend>
+      <form class="planning-tool intake-form consultation-intake lead-brief-form" id="bookConsultationForm" data-lead-brief data-wa-context="book-intake">
+        <fieldset class="intake-step" data-lead-details>
+          <legend>Tell us a little about your project</legend>
           <div class="field"><label for="bookingName">Your name *</label><input id="bookingName" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="bookingPhone">WhatsApp number *</label><input id="bookingPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-          <div class="field"><label for="bookingCity">City / country *</label><input id="bookingCity" name="location" autocomplete="address-level2" required></div>
+          <div class="field"><label for="bookingCity">City / country *</label><input id="bookingCity" name="city_country" autocomplete="address-level2" required></div>
           <div class="field"><label for="bookingProperty">Property type *</label><select id="bookingProperty" name="property_type" required><option value="">Choose a property type</option><option value="Residential home">Residential home</option><option value="Office or commercial space">Office or commercial space</option><option value="Industrial or factory site">Industrial or factory site</option><option value="Plot or property under consideration">Plot or property under consideration</option></select></div>
-          <div class="field full"><label for="bookingNote">What would you like us to review? <span>(optional)</span></label><textarea id="bookingNote" name="note" rows="4" placeholder="Mention your main planning question, preferred format or timing."></textarea></div>
-          <p class="field full intake-privacy-note">Once you share your brief, our studio will recommend the right consultation format and confirm a convenient time with you by WhatsApp or email within 24 hours.</p>
-          <button class="button field full" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+          <div class="field"><label for="bookingArea">Approximate area *</label><input id="bookingArea" name="approx_area" autocomplete="off" placeholder="e.g. 1,500 sq ft" required></div>
+          <p class="field full intake-privacy-note">When online lead capture is configured, these four fields are sent to Web3Forms on submit. Floor plans are not uploaded here; attach yours directly inside WhatsApp.</p>
+          <button class="button field full" type="submit">Send brief and prepare WhatsApp <span aria-hidden="true">↗</span></button>
         </fieldset>
-        <section class="intake-next-step full" data-intake-step="share" aria-labelledby="bookShareTitle" aria-live="polite" hidden>
-          <p class="eyebrow">Step 2 · Review and share</p>
+        <section class="intake-next-step full" data-lead-share aria-labelledby="bookShareTitle" aria-live="polite" hidden>
+          <p class="eyebrow">Next step · Share your plan</p>
           <h2 id="bookShareTitle">Your consultation message is ready.</h2>
-          <p data-intake-summary></p>
-          <p class="intake-attachment-note">WhatsApp will open with your brief. Attach your floor plan or site photos in the chat, then send it to our studio.</p>
+          <p data-lead-summary></p>
+          <p class="intake-attachment-note">Open WhatsApp and attach your floor plan or site photos directly in the chat before sending.</p>
           <div class="tool-actions">
-            <a class="button" data-intake-whatsapp data-wa-context="book-intake" href="https://wa.me/919467496725" target="_blank" rel="noopener noreferrer">Open WhatsApp and share your brief <span aria-hidden="true">↗</span></a>
-            <button class="button button-secondary" type="button" data-intake-edit>Edit details</button>
+            <a class="button" data-lead-whatsapp data-wa-context="book-intake" href="https://wa.me/919467496725" target="_blank" rel="noopener noreferrer">Open WhatsApp and attach your plan <span aria-hidden="true">↗</span></a>
+            <button class="button button-secondary" type="button" data-lead-edit>Edit details</button>
           </div>
         </section>
-        <p class="field full form-message" data-intake-status role="status" aria-live="polite"></p>
+        <p class="field full form-message" data-lead-status role="status" aria-live="polite"></p>
       </form>
       <noscript><p class="intake-privacy-note">To begin a consultation, call or WhatsApp <a href="https://wa.me/919467496725">+91 94674 96725</a>.</p></noscript>
       <aside class="planning-tool fast-track-card" aria-labelledby="fastTrackTitle">
@@ -75,5 +74,6 @@ redirect_from:
     </div></section>
   </main>
   <div data-site-footer></div>
+  <script src="../components/lead-brief.js" defer></script>
 </body>
 </html>

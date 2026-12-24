@@ -64,8 +64,8 @@
       shareStep.hidden = false;
       status.textContent = 'Your brief is ready. Open WhatsApp, attach your drawing if available, and send the message to our studio.';
       whatsappLink.focus();
-      document.dispatchEvent(new CustomEvent('devagya:form-success', {
-        detail: { form: form.id || 'consultation-intake' }
+      document.dispatchEvent(new CustomEvent('devagya:tool-interaction', {
+        detail: { event: 'consultation_brief_prepared', form_id: form.id || 'consultation-intake' }
       }));
     });
 
