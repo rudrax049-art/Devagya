@@ -1,0 +1,125 @@
+---
+permalink: /tools/overlay/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Floor-Plan Vastu Mandala Overlay | Devagya Vastu</title>
+  <meta name="description" content="Overlay a 16-zone Vastu Chakra or 32-entrance grid on a floor-plan image in your browser. Your image stays on your device.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="canonical" href="https://devagyavastu.com/tools/overlay/">
+  <meta property="og:title" content="Local Floor-Plan Vastu Mandala Overlay | Devagya Vastu">
+  <meta property="og:description" content="Use a local floor-plan image to explore a 16-zone Chakra or 32-entrance overlay. The image stays in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Devagya Vastu">
+  <meta property="og:url" content="https://devagyavastu.com/tools/overlay/">
+  <meta property="og:image" content="https://devagyavastu.com/logo-full.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../architectural.css">
+  <link rel="stylesheet" href="../../overlay.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://devagyavastu.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Planning tools", "item": "https://devagyavastu.com/tools/"},
+            {"@type": "ListItem", "position": 3, "name": "Local floor-plan overlay", "item": "https://devagyavastu.com/tools/overlay/"}
+          ]
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://devagyavastu.com/tools/overlay/#webapp",
+          "name": "Local Floor-Plan Vastu Mandala Overlay",
+          "url": "https://devagyavastu.com/tools/overlay/",
+          "description": "A browser-based floor-plan image tool for exploring a 16-zone Chakra or 32-entrance grid. Image processing stays on the user's device.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "isAccessibleForFree": true,
+          "creator": {"@id": "https://devagyavastu.com/#organization"}
+        }
+      ]
+    }
+  </script>
+  <script src="../../components/navigation.js" defer></script>
+  <script src="../../components/mandala-overlay.js" defer></script>
+</head>
+<body class="tools-page overlay-page" data-wa-context="mandala-overlay">
+  <div data-site-header></div>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Local tool · Your plan stays on your device</p>
+        <h1 class="display">A floor plan, viewed through a directional grid.</h1>
+        <p class="page-answer">Load a JPG, PNG or WebP plan, align the overlay to a verified north mark, and save a preview for discussion. This is a visual planning aid, not a site survey or a certified Vastu assessment.</p>
+      </div>
+    </section>
+    <section class="section overlay-section">
+      <div class="container overlay-layout">
+        <aside class="planning-tool overlay-controls" aria-labelledby="overlayControlsTitle">
+          <p class="eyebrow">Local image processing</p>
+          <h2 id="overlayControlsTitle">Set up your preview.</h2>
+          <label class="overlay-file-label" for="overlayFile">Floor-plan image
+            <input id="overlayFile" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <p class="overlay-file-name" id="overlayFileName">Sample plan shown · no file selected</p>
+          <p class="overlay-privacy">The image is read locally in your browser. It is not uploaded; you choose if and when to share a saved preview.</p>
+
+          <fieldset class="overlay-mode">
+            <legend>Overlay</legend>
+            <div role="group" aria-label="Choose an overlay">
+              <button type="button" class="overlay-mode-button active" data-overlay-mode="16" aria-pressed="true">16-zone Chakra</button>
+              <button type="button" class="overlay-mode-button" data-overlay-mode="32" aria-pressed="false">32-entrance grid</button>
+            </div>
+          </fieldset>
+
+          <label class="overlay-slider" for="overlayRotation">
+            <span>True North rotation <output id="overlayRotationValue" for="overlayRotation">0°</output></span>
+            <input id="overlayRotation" type="range" min="0" max="359" value="0">
+            <small>Rotate the north marker to match the verified north direction on your drawing.</small>
+          </label>
+          <label class="overlay-slider" for="overlaySize">
+            <span>Overlay size <output id="overlaySizeValue" for="overlaySize">78%</output></span>
+            <input id="overlaySize" type="range" min="35" max="120" value="78">
+          </label>
+          <label class="overlay-slider" for="overlayOpacity">
+            <span>Overlay opacity <output id="overlayOpacityValue" for="overlayOpacity">75%</output></span>
+            <input id="overlayOpacity" type="range" min="20" max="100" value="75">
+          </label>
+          <div class="overlay-actions">
+            <button type="button" class="button" id="saveOverlay">Save preview image</button>
+            <button type="button" class="button button-secondary" id="resetOverlay">Re-center overlay</button>
+            <a class="button overlay-whatsapp" id="overlayWhatsApp" data-wa-context="mandala-overlay-review" href="https://wa.me/919467496725" target="_blank" rel="noopener noreferrer">Request a paid expert review</a>
+          </div>
+          <p class="overlay-tip">Save the preview first, then attach it directly inside the WhatsApp chat. The WhatsApp button does not attach or upload your file.</p>
+          <p class="tool-status" id="overlayStatus" role="status" aria-live="polite">Sample plan ready. Drag the preview to position the overlay center.</p>
+        </aside>
+
+        <section class="overlay-preview" aria-labelledby="overlayPreviewTitle">
+          <div class="overlay-preview-heading">
+            <div><p class="eyebrow">Preview</p><h2 id="overlayPreviewTitle">Position the Chakra or grid.</h2></div>
+            <span>Drag to adjust center</span>
+          </div>
+          <div class="overlay-canvas-wrap">
+            <canvas id="overlayCanvas" width="1200" height="900" aria-label="Floor-plan image preview with a movable Vastu overlay">
+              Your browser does not support the canvas preview. Use a current browser to create an overlay.
+            </canvas>
+          </div>
+          <p class="overlay-disclaimer">Directional zones and entrance labels are interpretive references. Confirm orientation, dimensions and site conditions with your project team before making design decisions.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

@@ -5,7 +5,9 @@ const contactLinks = {
   instagram: 'https://www.instagram.com/devagyavastu/'
 };
 const isRootHostedPage = (document.body && document.body.dataset.rootPage === 'true') || window.location.pathname === '/' || window.location.pathname === '/index.html' || window.location.pathname === '/404.html';
-const relativeRoot = isRootHostedPage ? './' : '../';
+const pageSegments = window.location.pathname.split('/').filter(Boolean);
+const pageDepth = window.location.pathname.endsWith('.html') ? Math.max(0, pageSegments.length - 1) : pageSegments.length;
+const relativeRoot = isRootHostedPage ? './' : '../'.repeat(pageDepth);
 const sitePage = (page) => `${relativeRoot}${page ? `${page}/` : ''}`;
 const siteAsset = (path) => `${relativeRoot}${path}`;
 window.devagyaStorage = Object.freeze({
@@ -70,6 +72,7 @@ const headerMarkup = `
             <a href="${sitePage('projects')}">Projects <small>Project stories, shared with permission</small></a>
             <a href="${sitePage('insights')}">Insights <small>Notes on Vastu and spatial design</small></a>
             <a href="${sitePage('tools')}">Planning tools <small>Practical, non-certified planning aids</small></a>
+            <a href="${sitePage('tools/overlay')}">Floor-plan overlay <small>Use a plan image locally in your browser</small></a>
             <a href="${sitePage('about')}">About Devagya <small>Our philosophy and approach</small></a>
             <a href="https://www.instagram.com/devagyavastu/" target="_blank" rel="noopener noreferrer" aria-label="Visit the official Devagya Vastu Instagram profile">Instagram <small>@devagyavastu</small></a>
             <a href="https://www.youtube.com/@devagyavastu" target="_blank" rel="noopener noreferrer" aria-label="Visit the official Devagya Vastu YouTube channel">YouTube <small>@devagyavastu</small></a>
@@ -117,6 +120,9 @@ const footerMarkup = `
           <a href="${sitePage('projects')}">Projects</a>
           <a href="${sitePage('insights')}">Insights</a>
           <a href="${sitePage('tools')}">Planning tools</a>
+          <a href="${sitePage('tools/overlay')}">Floor-plan overlay</a>
+          <a href="${sitePage('vastu-consultant-delhi-ncr')}">Delhi-NCR consultations</a>
+          <a href="${sitePage('online-vastu-nri')}">Online consultations worldwide</a>
           <a href="${sitePage('about')}">About</a>
           <a href="${sitePage('faq')}">FAQ</a>
           <a href="${sitePage('privacy')}">Privacy</a>
@@ -168,6 +174,48 @@ document.querySelectorAll('[data-current-year]').forEach((element) => {
 const telemetry = document.createElement('script');
 telemetry.src = siteAsset('analytics.js');
 telemetry.async = true;
+
+// Set the public GA4 Measurement ID here to enable Google event delivery.
+window.devagyaAnalyticsConfig = window.devagyaAnalyticsConfig || { measurementId: '' };
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function gtag() {
+  window.dataLayer.push(arguments);
+};
+const measurementId = window.devagyaAnalyticsConfig.measurementId;
+if (/^G-[A-Z0-9]+$/i.test(measurementId)) {
+  window.gtag('js', new Date());
+  window.gtag('config', measurementId);
+  const ga4Script = document.createElement('script');
+  ga4Script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+  ga4Script.async = true;
+  document.head.appendChild(ga4Script);
+}
+const pushAnalyticsEvent = (name, details = {}) => {
+  if (!name) return;
+  const parameters = Object.assign({}, details);
+  delete parameters.event;
+  delete parameters.name;
+  window.gtag('event', name, parameters);
+};
+document.addEventListener('devagya:analytics', (event) => {
+  const detail = event.detail || {};
+  pushAnalyticsEvent(detail.name || detail.event, detail);
+});
+document.addEventListener('devagya:tool-interaction', (event) => {
+  const detail = event.detail || {};
+  pushAnalyticsEvent(detail.event, detail);
+});
+document.addEventListener('devagya:tool-complete', (event) => {
+  const detail = event.detail || {};
+  pushAnalyticsEvent('tool_complete', { tool: detail.tool || 'unknown' });
+});
+document.addEventListener('devagya:form-success', (event) => {
+  const detail = event.detail || {};
+  pushAnalyticsEvent('consultation_form_submit', {
+    form_id: detail.form || 'consultation'
+  });
+});
+
 document.head.appendChild(telemetry);
 
 const siteHeader = document.getElementById('siteHeader');
@@ -1171,7 +1219,7 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
 
 // Privacy-friendly analytics hooks emit event names only; no analytics provider or personal data is sent.
 const emitAnalytics = (name, detail = {}) => {
-  window.dispatchEvent(new CustomEvent('devagya:analytics', { detail: Object.assign({ name }, detail) }));
+  document.dispatchEvent(new CustomEvent('devagya:analytics', { detail: Object.assign({ name }, detail) }));
 };
 document.addEventListener('click', (event) => {
   if (event.target.closest('a.nav-cta, a.button, button.button')) emitAnalytics('cta_click');
@@ -1179,4 +1227,3 @@ document.addEventListener('click', (event) => {
 document.addEventListener('submit', (event) => {
   if (event.target instanceof HTMLFormElement) emitAnalytics('form_submit', { form: event.target.id || 'unnamed' });
 });
-window.addEventListener('devagya:tool-complete', (event) => emitAnalytics('tool_completion', { tool: (event.detail && event.detail.tool) || 'unnamed' }));

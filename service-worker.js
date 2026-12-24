@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devagya-tools-v10';
+const CACHE_NAME = 'devagya-tools-v11';
 const CORE_ASSETS = [
   './',
   './tools/',
@@ -15,6 +15,10 @@ const CORE_ASSETS = [
   './analytics.js',
   './components/planning-tools.js',
   './components/consultation-intake.js',
+  './components/lead-brief.js',
+  './components/mandala-overlay.js',
+  './overlay.css',
+  './tools/overlay/',
   './components/calendar.js'
 ];
 

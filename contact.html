@@ -21,6 +21,7 @@ redirect_from:
   <meta name="twitter:description" content="Contact our Hisar, Haryana studio for Vastu and spatial planning, serving Delhi-NCR, pan-India projects and NRI clients through online consultations.">
   <meta name="twitter:image" content="https://devagyavastu.com/logo-full.jpg">
   <meta name="theme-color" content="#FAF8F5">
+  <meta name="web3forms-access-key" content="">
   <link rel="manifest" href="../manifest.webmanifest">
   <title>Contact Devagya Vastu | Hisar and Delhi-NCR Studio</title>
   <link rel="canonical" href="https://devagyavastu.com/contact/">
@@ -50,28 +51,27 @@ redirect_from:
     <section class="page-hero"><div class="container"><p class="eyebrow">Project enquiry</p><h1 class="display">Contact Devagya Vastu about your project.</h1><p class="page-answer">Devagya Vastu provides traditional Vastu consultation, architectural spatial planning and interior design consultation for homes, workplaces and developments. Share the project scope and location so we can understand your enquiry and discuss an appropriate next step.</p></div></section>
     <section class="section" id="intake" style="padding-top:10px">
       <div class="container intake-grid">
-        <form class="intake-form consultation-intake" id="projectIntakeForm" data-consultation-intake data-wa-context="contact-intake">
-          <fieldset class="intake-step" data-intake-step="details">
-            <legend>Step 1 · Tell us a little about your project</legend>
+        <form class="intake-form lead-brief-form" id="projectIntakeForm" data-lead-brief data-wa-context="contact-intake">
+          <fieldset class="intake-step" data-lead-details>
+            <legend>Tell us a little about your project</legend>
             <div class="field"><label for="contactName">Your name *</label><input id="contactName" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="contactPhone">WhatsApp number *</label><input id="contactPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-            <div class="field"><label for="projectLocation">City / country *</label><input id="projectLocation" name="location" autocomplete="address-level2" required></div>
+            <div class="field"><label for="projectLocation">City / country *</label><input id="projectLocation" name="city_country" autocomplete="address-level2" required></div>
             <div class="field"><label for="projectScope">Property type *</label><select id="projectScope" name="property_type" required><option value="">Choose a property type</option><option value="Residential home">Residential home</option><option value="Office or commercial space">Office or commercial space</option><option value="Industrial or factory site">Industrial or factory site</option><option value="Plot or property under consideration">Plot or property under consideration</option></select></div>
-            <div class="field full"><label for="projectNote">What would you like us to review? <span>(optional)</span></label><textarea id="projectNote" name="note" rows="4" placeholder="Share your main planning question, project stage or preferred consultation format."></textarea></div>
-            <p class="field full intake-privacy-note">Your details stay in this browser until you choose to open WhatsApp. Add your floor plan or photos directly in the chat.</p>
-            <button class="button field full" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+            <div class="field"><label for="projectArea">Approximate area *</label><input id="projectArea" name="approx_area" autocomplete="off" placeholder="e.g. 1,500 sq ft" required></div>
+            <p class="field full intake-privacy-note">When online lead capture is configured, these four fields are sent to Web3Forms on submit. Floor plans are not uploaded here; attach yours directly inside WhatsApp.</p>
+            <button class="button field full" type="submit">Send brief and prepare WhatsApp <span aria-hidden="true">↗</span></button>
           </fieldset>
-          <section class="intake-next-step full" data-intake-step="share" aria-labelledby="contactShareTitle" aria-live="polite" hidden>
-            <p class="eyebrow">Step 2 · Review and share</p>
+          <section class="intake-next-step full" data-lead-share aria-labelledby="contactShareTitle" aria-live="polite" hidden>
+            <p class="eyebrow">Next step · Share your plan</p>
             <h2 id="contactShareTitle">Your project message is ready.</h2>
-            <p data-intake-summary></p>
-            <p class="intake-attachment-note">WhatsApp will open with your brief. Attach your floor plan or site photos in the chat, then send it to our studio.</p>
+            <p data-lead-summary></p>
+            <p class="intake-attachment-note">Open WhatsApp and attach your floor plan or site photos directly in the chat before sending.</p>
             <div class="tool-actions">
-              <a class="button" data-intake-whatsapp data-wa-context="contact-intake" href="https://wa.me/919467496725" target="_blank" rel="noopener noreferrer">Open WhatsApp and share your brief <span aria-hidden="true">↗</span></a>
-              <button class="button button-secondary" type="button" data-intake-edit>Edit details</button>
+              <a class="button" data-lead-whatsapp data-wa-context="contact-intake" href="https://wa.me/919467496725" target="_blank" rel="noopener noreferrer">Open WhatsApp and attach your plan <span aria-hidden="true">↗</span></a>
+              <button class="button button-secondary" type="button" data-lead-edit>Edit details</button>
             </div>
           </section>
-          <p class="field full form-message" data-intake-status role="status" aria-live="polite"></p>
+          <p class="field full form-message" data-lead-status role="status" aria-live="polite"></p>
         </form>
         <noscript><p class="intake-privacy-note">To discuss your project or share plans, call or WhatsApp <a href="https://wa.me/919467496725">+91 94674 96725</a>.</p></noscript>
         <aside>
@@ -95,6 +95,6 @@ redirect_from:
   </main>
   <div data-site-footer></div>
   <script src="../components/navigation.js" defer></script>
-  <script src="../components/consultation-intake.js" defer></script>
+  <script src="../components/lead-brief.js" defer></script>
 </body>
 </html>

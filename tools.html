@@ -40,7 +40,7 @@ redirect_from:
       "@context":"https://schema.org",
       "@graph":[
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://devagyavastu.com/"},{"@type":"ListItem","position":2,"name":"Planning tools","item":"https://devagyavastu.com/tools/"}]},
-        {"@type":"WebApplication","@id":"https://devagyavastu.com/tools/#webapp","name":"Eight-Direction Vastu and Architectural Physics Explorer","url":"https://devagyavastu.com/tools/","description":"An online Vastu and spatial-planning toolkit with an eight-direction explorer, a consultation scope planner, 45 named Devta field references, a room-by-room planner, readiness checklist and project brief.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript enabled.","isAccessibleForFree":true,"creator":{"@id":"https://devagyavastu.com/#organization"},"featureList":["Eight-direction Vastu and architectural physics explorer","Consultation scope and fee enquiry planner","45 named Vastu Devta field references","Room-by-room planning prompts","Floor-plan readiness checklist","WhatsApp project brief builder"]}
+        {"@type":"WebApplication","@id":"https://devagyavastu.com/tools/#webapp","name":"Vastu and Architectural Planning Tools","url":"https://devagyavastu.com/tools/","description":"An online Vastu and spatial-planning toolkit with directional prompts, consultation scope planning, 45 Devta field references, a room planner, readiness checklist, local floor-plan overlay and project brief.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript enabled.","isAccessibleForFree":true,"creator":{"@id":"https://devagyavastu.com/#organization"},"featureList":["Eight-direction Vastu and architectural physics explorer","Consultation scope planner with INR and USD fee-quote preferences","45 named Vastu Devta field references","Room-by-room planning prompts","Floor-plan readiness checklist","Local 16-zone and 32-entrance floor-plan overlay","WhatsApp project brief builder"]}
       ]
     }
   </script>
@@ -53,7 +53,7 @@ redirect_from:
   <div data-site-header></div>
   <noscript><nav class="noscript-nav" aria-label="Main pages"><a href="../index.html">Home</a><a href="../services/">Services</a><a href="../methodology/">Methodology</a><a href="../projects/">Projects</a><a href="../insights/">Insights</a><a href="../book/">Book</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a></nav></noscript>
   <main id="main-content">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Planning tools · Hisar, Haryana &amp; worldwide</p><h1 class="display">Interactive 8-Direction Vastu Explorer, 45 Devta Field Guide &amp; Layout Planner</h1><p class="page-answer">Explore how traditional Vastu references can be discussed alongside sunlight, thermal comfort, room use and everyday experience. These practical tools help homeowners, businesses and project teams prepare a clear brief for our Hisar-based studio or an online review.</p><nav class="tool-quick-nav" aria-label="Choose a planning tool"><a href="#vastu-zone-checker"><span>01</span> 8-direction explorer</a><a href="#scope-estimator"><span>02</span> Scope planner</a><a href="#spatial-dial"><span>03</span> 45 Devta fields</a><a href="#room-planner"><span>04</span> Room planner</a><a href="#brief-builder"><span>05</span> Share a brief</a></nav></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Planning tools · Hisar, Haryana &amp; worldwide</p><h1 class="display">Interactive 8-Direction Vastu Explorer, 45 Devta Field Guide &amp; Layout Planner</h1><p class="page-answer">Explore how traditional Vastu references can be discussed alongside sunlight, thermal comfort, room use and everyday experience. These practical tools help homeowners, businesses and project teams prepare a clear brief for our Hisar-based studio or an online review.</p><nav class="tool-quick-nav" aria-label="Choose a planning tool"><a href="#vastu-zone-checker"><span>01</span> 8-direction explorer</a><a href="#scope-estimator"><span>02</span> Scope planner</a><a href="#spatial-dial"><span>03</span> 45 Devta fields</a><a href="#room-planner"><span>04</span> Room planner</a><a href="#brief-builder"><span>05</span> Share a brief</a><a href="./overlay/"><span>06</span> Floor-plan overlay</a></nav></div></section>
     <section class="section" style="padding-top:16px"><div class="container tool-grid">
       <article class="planning-tool luxury-tool" id="vastu-zone-checker" data-wa-context="vastu-zone-checker">
         <p class="eyebrow">Interactive tool · eight compass directions</p>
@@ -119,13 +119,19 @@ redirect_from:
             <input id="estimateArea" data-estimator-area type="range" min="500" max="25000" step="500" value="1500" aria-valuetext="1,500 square feet">
           </label>
         </div>
+        <fieldset class="currency-choice" aria-describedby="currencyHelp">
+          <legend>Preferred fee currency</legend>
+          <label><input type="radio" name="estimateCurrency" value="INR"> India · INR (₹)</label>
+          <label><input type="radio" name="estimateCurrency" value="USD"> International · USD ($)</label>
+          <p class="currency-help" id="currencyHelp">We will request fee guidance in your selected currency. Final fees are confirmed by the studio after reviewing your brief.</p>
+        </fieldset>
         <div class="tool-actions"><button class="button" id="calculateScope" type="button">Estimate my review scope</button></div>
         <div class="zone-analysis" id="scopeAnalysis" aria-live="polite" hidden>
           <p class="zone-analysis-kicker">Recommended consultation scope</p>
           <h3 id="scopeAnalysisTitle" tabindex="-1"></h3>
           <p id="scopeAnalysisCopy"></p>
           <ul id="scopeDeliverables"></ul>
-          <p class="scope-fee-note"><strong>Fee:</strong> Confirmed after the studio reviews your project brief, area and consultation location.</p>
+          <p class="scope-fee-note"><strong>Fee:</strong> <span id="scopeCurrencyNote">Confirmed in the selected currency after the studio reviews your project brief, area and consultation location.</span></p>
           <a class="button" id="scopeWhatsApp" data-wa-context="scope-estimate" href="https://wa.me/919467496725">Discuss this scope on WhatsApp</a>
           <a class="button button-secondary" id="scopeBookLink" href="../book/">Carry selections to consultation form</a>
         </div>
